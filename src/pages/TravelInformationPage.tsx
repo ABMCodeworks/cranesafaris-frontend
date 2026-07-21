@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, MapPin } from "lucide-react";
 import { SectionTitle } from "../components/SectionTitle";
 
 const facts = [
@@ -23,7 +23,7 @@ const downloads = [
 export function TravelInformationPage() {
   return <section className="page-panel travel-page"><SectionTitle>Travel Information</SectionTitle>
     <div className="travel-copy"><h2>Facts About Zimbabwe</h2><ul>{facts.map((fact) => <li key={fact}>{fact}</li>)}</ul></div>
-    <div className="travel-split"><img src="/images/SaveValleyLocation.png" alt="Map showing Save Valley Conservancy in Zimbabwe" /><div><h2>Activities</h2><ul>{activities.map((item) => <li key={item}>{item}</li>)}</ul><h2>Pre & Post Safari Holidays</h2><ol>{holidays.map((item) => <li key={item}>{item}</li>)}</ol></div></div>
+    <div className="travel-split"><figure className="map-card"><img src="/images/SaveValleyLocation.webp" alt="Map showing Save Valley Conservancy in Zimbabwe" /><figcaption><MapPin /><span><small>Our safari base</small><strong>Save Valley Conservancy</strong></span></figcaption></figure><div className="travel-activities"><h2>Activities</h2><ul>{activities.map((item) => <li key={item}>{item}</li>)}</ul><h2>Pre & Post Safari Holidays</h2><ol>{holidays.map((item) => <li key={item}>{item}</li>)}</ol></div></div>
     <div className="downloads"><h2>Travel forms and checklists</h2><p>Download the documents you need as you organise your trip.</p><div>{downloads.map(([label, file]) => <a key={file} href={`/information_files/${file}`} download><Download size={19} /><span>{label}</span></a>)}</div></div>
   </section>;
 }

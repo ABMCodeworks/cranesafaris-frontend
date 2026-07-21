@@ -14,7 +14,7 @@ export function Layout() {
 
   return <div className="site-shell">
     <header className="navbar">
-      <Link className="brand" to="/" aria-label="Crane Safaris home"><img src="/images/Logo.png" alt="Crane Safaris" /></Link>
+      <Link className="brand" to="/" aria-label="Crane Safaris home"><img src="/images/Logo.webp" alt="Crane Safaris" /></Link>
       <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
       <nav className={open ? "nav-links open" : "nav-links"} aria-label="Main navigation">
         {links.map(([to, label]) => to.includes("#")
@@ -24,10 +24,10 @@ export function Layout() {
     </header>
     <main><Outlet /></main>
     <footer className="footer">
-      <div><img src="/images/Logo.png" alt="" /><p>Authentic Zimbabwean safari experiences in the Save Valley Conservancy.</p></div>
-      <div><strong>Explore</strong><Link to="/client-information">Client information form</Link><Link to="/review">Leave a review</Link><Link to="/profile/mark-jansen">Professional hunter profile</Link></div>
-      <div><strong>Connect</strong><a href="mailto:info@cranesafaris.co.zw">info@cranesafaris.co.zw</a><span>+263 773 098 829</span><div className="socials"><a href="https://www.facebook.com/safariscrane/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook /></a><a href="https://www.instagram.com/crane_safaris/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a></div></div>
-      <small>© {new Date().getFullYear()} Crane Safaris. All rights reserved.</small>
+      <div className="footer-brand"><img src="/images/Logo.webp" alt="" /><p>Wildly personal journeys through the heart of Zimbabwe.</p><span>Save Valley Conservancy</span></div>
+      <div><strong>Explore</strong><Link to="/gallery">Gallery</Link><Link to="/travel-information">Travel information</Link><Link to="/client-information">Client information form</Link><Link to="/review">Leave a review</Link></div>
+      <div><strong>Connect</strong><a href="mailto:info@cranesafaris.co.zw">info@cranesafaris.co.zw</a><span>+263 773 098 829</span><span>P.O. Box MP 852, Mount Pleasant<br />Harare, Zimbabwe</span><div className="socials"><a href="https://www.facebook.com/safariscrane/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook /></a><a href="https://www.instagram.com/crane_safaris/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a></div></div>
+      <small><span>© {new Date().getFullYear()} Crane Safaris</span><span>Crafted in Zimbabwe</span></small>
     </footer>
   </div>;
 }

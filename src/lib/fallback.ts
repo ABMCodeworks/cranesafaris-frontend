@@ -1,6 +1,6 @@
 import type { SiteData } from "./types";
 
-const gallery = ["Fire Pit.JPG", "Elephant.jpg", "Elephant 2.jpg", "Elephant 3.JPG", "Camp.JPG", "Cheetah.JPG", "Marabu.jpg", "Hyena.JPG", "Camp 2.JPG", "Kettle.jpg", "Hyena 3.JPG", "Marabu 2.jpg", "Cheetah 2.JPG", "Hyena 2.JPG", "Watering Hole 2.JPG", "Lone Bull.jpg", "Giraffe.JPG", "Baobab.JPG", "Wilderbeest.JPG"];
+const gallery = ["Fire Pit.webp", "Elephant.webp", "Elephant 2.webp", "Elephant 3.webp", "Camp.webp", "Cheetah.webp", "Marabu.webp", "Hyena.webp", "Camp 2.webp", "Kettle.webp", "Hyena 3.webp", "Marabu 2.webp", "Cheetah 2.webp", "Hyena 2.webp", "Watering Hole 2.webp", "Lone Bull.webp", "Giraffe.webp", "Baobab.webp", "Wilderbeest.webp"];
 
 export const fallbackSiteData: SiteData = {
   content: {
@@ -9,11 +9,10 @@ export const fallbackSiteData: SiteData = {
     about: "Crane Safaris conducts customised hunting safaris in Zimbabwe's Save Valley Conservancy, where sustainability is the main focus. We hunt on a fair-chase, walk-and-stalk basis and encourage our clients to bring their family and friends to experience the beauty, wildlife and hospitality of Zimbabwe.",
   },
   team: [
-    ["Mark Jansen", "Professional Hunter & Outfitter", "Mark.jpeg"],
-    ["Livingston", "Safari Team", "Livingston.jpeg"],
-    ["Precious Pachiti", "Client Services", "Precious_Pachiti.jpeg"],
-    ["Steven", "Safari Team", "Steven.jpeg"],
-    ["Natalie", "Safari Team", "Natalie.JPG"],
+    ["Mark Jansen", "Professional Hunter & Outfitter", "Mark.webp"],
+    ["Livingston", "Safari Team", "Livingston.webp"],
+    ["Steven", "Safari Team", "Steven.webp"],
+    ["Precious Pachiti", "Client Services", "Precious_Pachiti.webp"],
   ].map(([name, position, file], index) => ({ id: `fallback-${index}`, name, position, imageUrl: `/images/team/${file}`, sortOrder: index, description: `${name} is part of the Crane Safaris team, committed to thoughtful service, authentic Zimbabwean hospitality and memorable time in the bush.` })),
-  gallery: gallery.map((file, index) => ({ id: `fallback-${index}`, imageUrl: `/images/gallery/${encodeURIComponent(file)}`, alt: file.replace(/\.(jpe?g)$/i, ""), sortOrder: index })),
+  gallery: gallery.map((file, index) => ({ id: `fallback-${index}`, imageUrl: `/images/gallery/${encodeURIComponent(file)}`, alt: file.replace(/\.webp$/i, ""), sortOrder: index })),
 };
