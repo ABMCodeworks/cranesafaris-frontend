@@ -18,12 +18,11 @@ export function HomePage() {
       <div className="about-copy"><SectionTitle eyebrow="Our story">Rooted in the wild</SectionTitle><p>{data.content.about}</p><Link className="text-link dark" to="/travel-information">Explore Zimbabwe <ArrowRight /></Link></div>
     </section>}
     {!loading && data.team.length > 0 && <section id="team" className="panel-section team-section">
-      <div className="team-heading"><SectionTitle eyebrow="Meet your hosts">The people behind the journey</SectionTitle><p>Local expertise, genuine hospitality and a lifetime spent understanding Zimbabwe's wild places.</p></div>
+      <div className="team-heading"><SectionTitle eyebrow="Crane Safaris">Our team</SectionTitle></div>
       <div className="team-grid">{data.team.map((member) => <article className="team-card" key={member.id}>
         <div className="team-photo"><img src={assetUrl(member.imageUrl)} alt={member.name} loading="lazy" /></div>
         <div className="team-profile"><span>{member.position}</span><h2>{member.name}</h2><p>{member.description}</p></div>
       </article>)}</div>
-      <div className="section-cta"><p>Ready to begin your Zimbabwe story?</p><Link className="button button-dark" to="/contact">Start a conversation <ArrowRight /></Link></div>
     </section>}
   </>;
 }
