@@ -9,5 +9,5 @@ const fallback: Profile = { id: "mark", slug: "mark-jansen", name: "Mark Jansen"
 export function ProfilePage() {
   const { slug = "mark-jansen" } = useParams(); const [profile, setProfile] = useState(fallback);
   useEffect(() => { api<Profile>(`/public/profiles/${slug}`).then(setProfile).catch(() => setProfile(fallback)); }, [slug]);
-  return <section className="page-panel profile-page"><SectionTitle>{profile.name}</SectionTitle><div><img src={assetUrl(profile.imageUrl)} alt={profile.name} /><p>{profile.description}</p></div></section>;
+  return <section className="page-panel profile-page"><SectionTitle>{profile.name}</SectionTitle><div><img src={assetUrl(profile.imageUrl)} alt={profile.name} loading="lazy" /><p>{profile.description}</p></div></section>;
 }

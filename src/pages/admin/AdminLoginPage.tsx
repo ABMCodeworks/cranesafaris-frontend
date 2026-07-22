@@ -12,5 +12,5 @@ export function AdminLoginPage() {
     catch (error) { setStatus({ type: "error", message: error instanceof Error ? error.message : "Unable to sign in." }); }
     finally { setSending(false); }
   }
-  return <main className="admin-login"><form className="form-card" onSubmit={submit}><img src="/images/Logo.webp" alt="Crane Safaris" /><h1>Website administration</h1><FormStatus status={status} /><label>Username<input name="username" autoComplete="username" required /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label><button className="primary-button" disabled={sending}>{sending ? "Signing in…" : "Sign in"}</button></form></main>;
+  return <main className="admin-login"><form className="form-card" onSubmit={submit}><img src="/images/Logo.webp" alt="Crane Safaris" loading="lazy" /><h1>Website administration</h1><FormStatus status={status} /><label>Username<input name="username" autoComplete="username" required /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label><button className="primary-button" disabled={sending}>{sending ? "Signing in…" : "Sign in"}</button></form></main>;
 }

@@ -55,7 +55,7 @@ export function AccommodationPage() {
   return <section className="page-panel accommodation-page">
     <SectionTitle eyebrow="Stay in the conservancy">Accommodation</SectionTitle>
     <figure className="lodge-hero">
-      <img src="/images/accommodation/Ingwe_Lodge.webp" alt="Ingwe Lodge in Sango Wildlife Conservancy" />
+      <img src="/images/accommodation/Ingwe_Lodge.webp" alt="Ingwe Lodge in Sango Wildlife Conservancy" loading="lazy" />
       <figcaption><span>Ingwe Lodge</span><p>Comfort, privacy and Zimbabwean hospitality in the heart of the bush.</p></figcaption>
     </figure>
 

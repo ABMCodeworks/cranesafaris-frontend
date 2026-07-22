@@ -23,7 +23,7 @@ export function GalleryPage() {
     {selected !== null && data.gallery[selected] && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={() => setSelected(null)}>
       <button className="lightbox-close" onClick={() => setSelected(null)} aria-label="Close"><X /></button>
       <button className="lightbox-prev" onClick={(event) => { event.stopPropagation(); setSelected((selected - 1 + data.gallery.length) % data.gallery.length); }} aria-label="Previous image"><ChevronLeft /></button>
-      <img onClick={(event) => event.stopPropagation()} src={assetUrl(data.gallery[selected].imageUrl)} alt={data.gallery[selected].alt} />
+      <img onClick={(event) => event.stopPropagation()} src={assetUrl(data.gallery[selected].imageUrl)} alt={data.gallery[selected].alt} loading="lazy" />
       <button className="lightbox-next" onClick={(event) => { event.stopPropagation(); setSelected((selected + 1) % data.gallery.length); }} aria-label="Next image"><ChevronRight /></button>
     </div>}
   </section>;
