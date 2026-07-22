@@ -6,13 +6,13 @@ React, TypeScript, Vite and SCSS frontend for the public website and administrat
 
 Run `./preview.sh` from the parent directory for the full frontend, Node API and PostgreSQL preview. For a frontend-only visual preview, run `./preview.sh frontend`.
 
-## cPanel deployment
+## Netlify deployment
 
-Create `.env.production` from `.env.production.example` and set `VITE_API_URL` to the Node application URL created on the same cPanel account. Run `npm ci && npm run build`, then copy the contents of `dist/` into `public_html`.
+Set `VITE_API_URL` to the public Railway backend URL in Netlify, then deploy with the committed `netlify.toml`. Netlify builds with `npm run build`, publishes `dist`, and handles React route refreshes through its SPA redirect.
 
-The bundled `.htaccess` supports React routes and redirects the former PHP URLs. Do not erase `public_html/images/gallery` or `public_html/images/team` during future deployments because those directories contain administrator uploads.
+Gallery and team uploads are stored by the Railway backend in its persistent volume, not in the Netlify deployment.
 
-All source photographs supplied from the original website are stored as compressed WebP assets. New images uploaded through the administration area are converted to WebP automatically.
+All photographs used by the website are stored as compressed WebP assets. New images uploaded through the administration area are converted to WebP automatically.
 
 ## Remote
 
