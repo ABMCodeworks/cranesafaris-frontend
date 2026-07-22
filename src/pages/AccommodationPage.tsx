@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { SectionTitle } from "../components/SectionTitle";
 
 const campImages = [
@@ -55,10 +57,24 @@ const villas = [
 function VillaTour({ id, name }: { id: string; name: string }) {
   const [open, setOpen] = useState(false);
 
-  return <details className="villa-tour" onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>View virtual room tour</summary>
-    {open && <div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${name} virtual room tour`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>}
-  </details>;
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", closeOnEscape); };
+  }, [open]);
+
+  return <>
+    <button className="villa-tour-button" type="button" onClick={() => setOpen(true)}>View virtual room tour</button>
+    {open && createPortal(<div className="tour-modal" role="dialog" aria-modal="true" aria-label={`${name} virtual room tour`} onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
+      <div className="tour-dialog">
+        <button className="tour-close" type="button" onClick={() => setOpen(false)} aria-label="Close virtual room tour" autoFocus><X /></button>
+        <div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${name} virtual room tour`} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+      </div>
+    </div>, document.body)}
+  </>;
 }
 
 export function AccommodationPage() {
@@ -73,7 +89,7 @@ export function AccommodationPage() {
       {campImages.map(([image, alt]) => <img key={image} src={`/images/accommodation/${image}`} alt={alt} loading="lazy" />)}
     </div>
 
-    <div className="villas-heading"><span>Sango Villas</span><h2>Rest well. Wake up wild.</h2><p>Each villa has its own character, generous space and an uninterrupted connection to the conservancy.</p></div>
+    <div className="villas-heading"><span>Sango Villas</span><h2>Rest well. Wake&nbsp;up&nbsp;wild.</h2><p>Each villa has its own character, generous space and an uninterrupted connection to the conservancy.</p></div>
     <div className="villa-list">
       {villas.map((villa, index) => <article className="villa-card" key={villa.name}>
         <img src={`/images/accommodation/${villa.image}`} alt={villa.name} loading="lazy" />
