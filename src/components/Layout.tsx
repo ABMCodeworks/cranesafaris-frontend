@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 const links = [
-  ["/", "Home"], ["/#about", "About"], ["/#team", "Team"], ["/gallery", "Gallery"],
-  ["/travel-information", "Travel Information"], ["/contact", "Contact"],
+  ["/", "Home"], ["/#about", "About"], ["/#team", "Team"], ["/accommodation", "Accommodation"],
+  ["/gallery", "Gallery"], ["/travel-information", "Travel Information"], ["/reviews", "Reviews"], ["/contact", "Contact"],
 ];
 
 export function Layout() {
@@ -25,7 +25,7 @@ export function Layout() {
     <main><Outlet /></main>
     <footer className="footer">
       <div className="footer-brand"><img src="/images/Logo.webp" alt="" /><p>Wildly personal journeys through the heart of Zimbabwe.</p><span>Save Valley Conservancy</span></div>
-      <div><strong>Explore</strong><Link to="/gallery">Gallery</Link><Link to="/travel-information">Travel information</Link><Link to="/client-information">Client information form</Link><Link to="/review">Leave a review</Link></div>
+      <div><strong>Explore</strong><Link to="/accommodation">Accommodation</Link><Link to="/gallery">Gallery</Link><Link to="/travel-information">Travel information</Link><Link to="/reviews">Reviews</Link><Link to="/client-information">Client information form</Link></div>
       <div><strong>Connect</strong><a href="mailto:info@cranesafaris.co.zw">info@cranesafaris.co.zw</a><span>+263 773 098 829</span><span>P.O. Box MP 852, Mount Pleasant<br />Harare, Zimbabwe</span><div className="socials"><a href="https://www.facebook.com/safariscrane/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook /></a><a href="https://www.instagram.com/crane_safaris/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a></div></div>
       <small><span>© {new Date().getFullYear()} Crane Safaris</span><span>Crafted in Zimbabwe</span></small>
     </footer>

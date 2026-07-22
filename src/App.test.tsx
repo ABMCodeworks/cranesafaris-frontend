@@ -9,7 +9,9 @@ describe("Crane Safaris app", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => undefined)));
     render(<App />);
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(within(navigation).getByRole("link", { name: "Accommodation" })).toBeInTheDocument();
     expect(within(navigation).getByRole("link", { name: "Gallery" })).toBeInTheDocument();
+    expect(within(navigation).getByRole("link", { name: "Reviews" })).toBeInTheDocument();
     expect(within(navigation).getByRole("link", { name: "Contact" })).toBeInTheDocument();
   });
 });
