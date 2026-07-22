@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SectionTitle } from "../components/SectionTitle";
 
 const campImages = [
@@ -51,6 +52,15 @@ const villas = [
   },
 ];
 
+function VillaTour({ id, name }: { id: string; name: string }) {
+  const [open, setOpen] = useState(false);
+
+  return <details className="villa-tour" onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary>View virtual room tour</summary>
+    {open && <div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={`${name} virtual room tour`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>}
+  </details>;
+}
+
 export function AccommodationPage() {
   return <section className="page-panel accommodation-page">
     <SectionTitle eyebrow="Stay in the conservancy">Accommodation</SectionTitle>
@@ -72,10 +82,7 @@ export function AccommodationPage() {
           <h2>{villa.name}</h2>
           <p>{villa.description}</p>
           <ul>{villa.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-          <details className="villa-tour">
-            <summary>View virtual room tour</summary>
-            <div className="video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${villa.tour}`} title={`${villa.name} virtual room tour`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>
-          </details>
+          <VillaTour id={villa.tour} name={villa.name} />
         </div>
       </article>)}
     </div>
