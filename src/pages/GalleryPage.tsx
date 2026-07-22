@@ -5,7 +5,7 @@ import { useSite } from "../context/SiteContext";
 import { assetUrl } from "../lib/api";
 
 export function GalleryPage() {
-  const { data } = useSite();
+  const { data, loading } = useSite();
   const [selected, setSelected] = useState<number | null>(null);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -19,7 +19,7 @@ export function GalleryPage() {
   }, [selected, data.gallery.length]);
 
   return <section className="page-panel gallery-page"><SectionTitle>Gallery</SectionTitle>
-    <div className="gallery-grid">{data.gallery.map((image, index) => <button key={image.id} onClick={() => setSelected(index)} aria-label={`Open ${image.alt || "gallery image"}`}><img loading="lazy" src={assetUrl(image.imageUrl)} alt={image.alt} /></button>)}</div>
+    {loading ? <p className="reviews-message">Loading gallery…</p> : data.gallery.length ? <div className="gallery-grid">{data.gallery.map((image, index) => <button key={image.id} onClick={() => setSelected(index)} aria-label={`Open ${image.alt || "gallery image"}`}><img loading="lazy" src={assetUrl(image.imageUrl)} alt={image.alt} /></button>)}</div> : <p className="reviews-message">No gallery images are available.</p>}
     {selected !== null && data.gallery[selected] && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={() => setSelected(null)}>
       <button className="lightbox-close" onClick={() => setSelected(null)} aria-label="Close"><X /></button>
       <button className="lightbox-prev" onClick={(event) => { event.stopPropagation(); setSelected((selected - 1 + data.gallery.length) % data.gallery.length); }} aria-label="Previous image"><ChevronLeft /></button>
