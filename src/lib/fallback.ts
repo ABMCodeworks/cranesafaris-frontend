@@ -19,7 +19,6 @@ export const fallbackSiteData: SiteData = {
     ["Mark Jansen", "Professional Hunter & Outfitter", "Mark.webp"],
     ["Livingston", "Safari Team", "Livingston.webp"],
     ["Steven", "Safari Team", "Steven.webp"],
-    ["Precious Pachiti", "Client Services", "Precious_Pachiti.webp"],
     ["Natalie", "Safari Team", "Natalie.webp"],
   ].map(([name, position, file], index) => ({ id: `fallback-${index}`, name, position, imageUrl: `/images/team/${file}`, sortOrder: index, description: `${name} is part of the Crane Safaris team, committed to thoughtful service, authentic Zimbabwean hospitality and memorable time in the bush.` })),
   gallery: gallery.map((file, index) => ({ id: `fallback-${index}`, imageUrl: `/images/gallery/${encodeURIComponent(file)}`, alt: file.replace(/\.webp$/i, ""), sortOrder: index })),
